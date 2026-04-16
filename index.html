@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anil Kumar Reddy Bogathi — Data Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1D9E75;
+      --teal-light: #E1F5EE;
+      --teal-dark: #0F6E56;
+      --teal-mid: #5DCAA5;
+      --bg: #ffffff;
+      --bg2: #f7f7f5;
+      --text: #1a1a1a;
+      --text2: #6b6b6b;
+      --border: rgba(0,0,0,0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg2);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .portfolio {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: var(--bg);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 2.5rem 2rem 2rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .hero-name span { color: var(--teal); }
+
+    .hero-tagline {
+      font-size: 15px;
+      color: var(--text2);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 6px;
+    }
+
+    .loc-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #E24B4A;
+      display: inline-block;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text2);
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      text-decoration: none;
+      transition: border-color 0.15s;
+    }
+
+    .chip:hover { border-color: var(--teal-mid); color: var(--teal-dark); }
+
+    .chip-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: var(--teal-light);
+      border: 2.5px solid var(--teal-mid);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--teal-dark);
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    .section {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text2);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ABOUT */
+    .about-box {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text2);
+      border-left: 3px solid var(--teal);
+      padding-left: 1.25rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.15s;
+      cursor: default;
+    }
+
+    .skill-tag:hover, .skill-tag.primary {
+      background: var(--teal-light);
+      border-color: var(--teal-mid);
+      color: var(--teal-dark);
+    }
+
+    /* EDUCATION */
+    .edu-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .edu-card:last-child { margin-bottom: 0; }
+
+    .edu-degree {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .edu-school {
+      font-size: 13px;
+      color: var(--text2);
+      margin-top: 4px;
+    }
+
+    .edu-period {
+      font-size: 12px;
+      color: var(--text2);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .cert-card:last-child { margin-bottom: 0; }
+
+    .cert-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      flex-shrink: 0;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .cert-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .cert-issuer {
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 3px;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text2);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 500px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar { width: 64px; height: 64px; font-size: 18px; order: -1; }
+      .edu-card { grid-template-columns: 1fr; }
+      .edu-period { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="portfolio">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="hero-name">Anil Kumar<br><span>Reddy Bogathi</span></div>
+        <div class="location"><span class="loc-dot"></span> YSR, Andhra Pradesh, India</div>
+        <div class="hero-tagline">Aspiring Data Engineer · Python · SQL · Azure Cloud · Power BI · PySpark</div>
+        <div class="contact-row">
+          <span class="chip"><span class="chip-dot"></span>9177915174</span>
+          <a href="mailto:bhogathianilkumar455@gmail.com" class="chip"><span class="chip-dot"></span>bhogathianilkumar455@gmail.com</a>
+          <a href="https://www.linkedin.com/in/anil-kumarreddy-bogathi-ab0793323" target="_blank" class="chip"><span class="chip-dot"></span>LinkedIn</a>
+        </div>
+      </div>
+      <div class="avatar">AK</div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+      <div class="section-label">About</div>
+      <div class="about-box">
+        Aspiring Data Engineer with a passion for building robust data pipelines and cloud solutions. Skilled in Python, SQL, PySpark, Azure Cloud, Power BI, Tableau, and MongoDB. Completed a B.Tech in Electrical &amp; Electronics Engineering at KSRM College of Engineering, Kadapa — eager to bring analytical thinking and engineering discipline to real-world data challenges.
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section">
+      <div class="section-label">Skills</div>
+      <div class="skills-grid">
+        <span class="skill-tag primary">Python</span>
+        <span class="skill-tag primary">SQL</span>
+        <span class="skill-tag primary">PySpark</span>
+        <span class="skill-tag primary">Azure Cloud</span>
+        <span class="skill-tag primary">Power BI</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Data Engineering</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Cloud Architecture</span>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <div class="section-label">Education</div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">B.Tech — Electrical &amp; Electronics Engineering</div>
+          <div class="edu-school">KSRM College of Engineering, Kadapa</div>
+        </div>
+        <div class="edu-period">Dec 2021 – Mar 2025</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Intermediate — MPC</div>
+          <div class="edu-school">Tech Junior College</div>
+        </div>
+        <div class="edu-period">Jun 2018 – Jul 2020</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Secondary School — Class X</div>
+          <div class="edu-school">Zilla Parishad High School</div>
+        </div>
+        <div class="edu-period">2018</div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div class="section">
+      <div class="section-label">Certifications</div>
+      <div class="cert-card">
+        <div class="cert-icon">AWS</div>
+        <div>
+          <div class="cert-name">AWS — Solutions Architecture Job Simulation</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">AC</div>
+        <div>
+          <div class="cert-name">Introduction to Technology Apprenticeship Job Simulation</div>
+          <div class="cert-issuer">Accenture UK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Built with ❤️ · Anil Kumar Reddy Bogathi · 2026</div>
+  </div>
+</body>
+</html>
